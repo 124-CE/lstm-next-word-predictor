@@ -1,0 +1,4 @@
+TensorFlow: 2.21.0
+Keras: 3.13.2
+Gradio: 6.33.0
+NumPy: 2.5.5
