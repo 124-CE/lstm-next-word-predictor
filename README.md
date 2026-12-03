@@ -1,98 +1,150 @@
----
-title: LSTM Next-Word Predictor
-emoji: 💬
-colorFrom: blue
-colorTo: purple
-sdk: gradio
-sdk_version: 6.33.0
-python_version: "3.13"
-app_file: app.py
-pinned: false
----
 # LSTM Next-Word Predictor
 
-An interactive next-word prediction application built using
-an LSTM neural network with TensorFlow/Keras and Gradio.
+A word-level next-word prediction application built with **TensorFlow/Keras** and deployed with **Streamlit Community Cloud**.
 
-## Project Overview
+<p align="left">
+  <a href="https://lstm-next-word-predictor-hwz5hz2vjhvvmskipvkqjm.streamlit.app/">
+    <img src="https://static.streamlit.io/badges/streamlit_badge_black_white.svg" alt="Open the live Streamlit app" />
+  </a>
+</p>
 
-This project implements a next-word prediction model trained
-on a sample of the Cornell Movie-Dialogs Corpus.
+**[Launch the live application](https://lstm-next-word-predictor-hwz5hz2vjhvvmskipvkqjm.streamlit.app/)** · **[View source code](https://github.com/124-CE/lstm-next-word-predictor)**
 
-Given a partial sentence, the model predicts the five
-highest-scoring candidate words that could follow it.
+---
 
-## Model Architecture
+## Overview
 
-- Embedding Layer: 100-dimensional word embeddings
-- LSTM Layer: 128 units
-- Dense Output Layer: Softmax activation
-- Vocabulary limit: 10,000
-- Maximum context length: 29 tokens
+This project explores **word-level language modelling** by training an LSTM network to predict a likely next word from a user-provided text context.
 
-## Dataset
+The model was trained on a sample of the **Cornell Movie-Dialogs Corpus**. The repository includes the trained Keras model, the tokenizer fitted during training, the model configuration, and two lightweight interfaces:
 
-Cornell Movie-Dialogs Corpus.
+- **Streamlit** — the deployed interactive application.
+- **Gradio** — an alternative interface that can be run locally.
 
-Original dataset:
-https://www.cs.cornell.edu/~cristian/Cornell_Movie-Dialogs_Corpus.html
+The application returns the five highest-scoring candidate words for the supplied context.
 
-Reference:
-Danescu-Niculescu-Mizil, C. and Lee, L. (2011).
-Chameleons in imagined conversations: A new approach
-to understanding coordination of linguistic style in dialogs.
+## Live demo
 
-## Technologies Used
+Try the deployed application:
 
-- Python
-- TensorFlow
-- Keras
-- NumPy
-- Gradio
-- Hugging Face Spaces
+**[LSTM Next-Word Predictor — Streamlit Community Cloud](https://lstm-next-word-predictor-hwz5hz2vjhvvmskipvkqjm.streamlit.app/)**
 
-## Project Structure
+Enter a partial sentence, select **Predict next words**, and inspect the model's top-five suggestions and softmax scores.
+
+## Model architecture
+
+| Component | Configuration |
+|---|---|
+| Input | Token sequence of length 29 |
+| Tokenization | Keras Tokenizer with an OOV token |
+| Embedding | 100-dimensional word embeddings |
+| Recurrent layer | LSTM with 128 units |
+| Output layer | Dense layer with 10,000 outputs and softmax activation |
+| Prediction | Top 5 vocabulary candidates |
+
+The tokenizer and sequence preparation used for inference are the same artifacts and conventions used during training. The input is converted to token IDs, pre-padded/truncated to the expected length, passed through the model, and mapped back to words using the tokenizer's reverse index.
+
+## Inference workflow
+
+1. **Text input:** The user enters a partial sentence.
+2. **Tokenization:** The saved tokenizer converts words into integer IDs.
+3. **Sequence preparation:** The sequence is pre-padded or truncated to 29 positions.
+4. **Model inference:** The Embedding–LSTM network produces a softmax score for each output vocabulary item.
+5. **Ranking:** Candidate token IDs are sorted by score.
+6. **Word mapping:** The tokenizer's reverse vocabulary maps the selected IDs back to words.
+7. **Display:** The interface presents the five highest-scoring candidates.
+
+The model's displayed softmax scores are ranking scores; they should not be interpreted as calibrated probabilities that a suggestion is correct.
+
+## Project structure
 
 ```text
-next-word-predictor/
-|
-|-- app.py
-|-- next_word_lstm.keras
-|-- tokenizer.json
-|-- config.json
-|-- requirements.txt
-|-- README.md
+lstm-next-word-predictor/
+├── streamlit_app.py       # Deployed Streamlit interface
+├── app.py                 # Alternative Gradio interface
+├── next_word_lstm.keras   # Trained TensorFlow/Keras model
+├── tokenizer.json         # Tokenizer and vocabulary from training
+├── config.json            # Input length, vocabulary size and top-k setting
+├── requirements.txt       # Pinned Python dependencies
+├── README.md              # Project documentation
+└── .gitignore
 ```
 
-## How It Works
+## Run locally
 
-1. User enters a partial sentence.
-2. The saved tokenizer converts words into token IDs.
-3. Input is padded to the required sequence length.
-4. The trained LSTM generates vocabulary scores.
-5. The application returns the top five predictions.
-
-## Run Locally
-
-Install the dependencies:
+### 1. Clone the repository
 
 ```bash
-pip install -r requirements.txt
+git clone https://github.com/124-CE/lstm-next-word-predictor.git
+cd lstm-next-word-predictor
 ```
 
-Run the application:
+### 2. Create and activate an environment
+
+The application was developed with Python 3.13.
+
+Using Conda:
+
+```bash
+conda create -n lstm-app python=3.13 -y
+conda activate lstm-app
+```
+
+### 3. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 4. Launch the Streamlit application
+
+```bash
+streamlit run streamlit_app.py
+```
+
+Open the local URL printed in the terminal (usually `http://localhost:8501`).
+
+### Alternative: run the Gradio interface
+
+The repository also contains a Gradio interface:
 
 ```bash
 python app.py
 ```
 
-Open the local Gradio URL displayed in the terminal.
+Open the local URL printed by Gradio (usually `http://127.0.0.1:7860`).
+
+## Tech stack
+
+- **Language:** Python
+- **Deep learning:** TensorFlow, Keras
+- **Numerical computing:** NumPy
+- **App interfaces:** Streamlit and Gradio
+- **Deployment:** Streamlit Community Cloud
+- **Version control:** Git and GitHub
+
+## Dataset and reference
+
+The model was trained on a sample of the **Cornell Movie-Dialogs Corpus**.
+
+- [Cornell Movie-Dialogs Corpus — source and dataset information](https://www.cs.cornell.edu/~cristian/Cornell_Movie-Dialogs_Corpus.html)
+- Danescu-Niculescu-Mizil, C. and Lee, L. (2011). [*Chameleons in Imagined Conversations: A New Approach to Understanding Coordination of Linguistic Style in Dialogs*](https://aclanthology.org/W11-0609/). Proceedings of the 2nd Workshop on Cognitive Modeling and Computational Linguistics, pp. 76–87.
+
+The raw dataset is not included in this repository. Please consult the original dataset source for its access and usage terms before reusing or redistributing the data or derived artifacts.
 
 ## Limitations
 
-This is an educational next-word prediction model.
-Its predictions are based on a limited training sample
-and may not always be contextually appropriate.
+- This is an educational, word-level next-word predictor, not a general-purpose language model.
+- Predictions are restricted to the model's learned output vocabulary.
+- Unseen words may be mapped to the tokenizer's OOV token.
+- The training corpus consists of movie dialogue, so suggestions may reflect that domain and may not fit every writing context.
+- Softmax scores are not calibrated measures of correctness.
+- The project predicts one next word at a time; it does not generate or evaluate complete sentences.
 
-The displayed scores are softmax scores, not calibrated
-probabilities of correctness.
+## Future improvements
+
+Potential extensions include comparing LSTM and GRU models under the same data split, evaluating top-k accuracy and perplexity on a held-out test set, improving the evaluation split, and exploring attention-based or transformer language models.
+
+---
+
+**Author:** [Krishna Keshav](https://github.com/124-CE) · [GitHub profile](https://github.com/124-CE)
