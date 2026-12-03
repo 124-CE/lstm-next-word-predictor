@@ -2,3 +2,4 @@ tensorflow==2.21.0
 keras==3.13.2
 gradio==6.33.0
 numpy==2.5.5
+streamlit==1.68.0
