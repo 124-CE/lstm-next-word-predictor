@@ -1,4 +1,15 @@
 
+---
+title: LSTM Next-Word Predictor
+emoji: 💬
+colorFrom: blue
+colorTo: purple
+sdk: gradio
+sdk_version: 6.33.0
+python_version: "3.13"
+app_file: app.py
+pinned: false
+---
 # LSTM Next-Word Predictor
 
 An interactive next-word prediction application built using
@@ -17,7 +28,7 @@ highest-scoring candidate words that could follow it.
 - Embedding Layer: 100-dimensional word embeddings
 - LSTM Layer: 128 units
 - Dense Output Layer: Softmax activation
-- Vocabulary limit: 15,000
+- Vocabulary limit: 10,000
 - Maximum context length: 29 tokens
 
 ## Dataset
